@@ -5,6 +5,7 @@ import { DatePipe, LowerCasePipe, NgOptimizedImage, TitleCasePipe } from '@angul
 import { RarityStarsPipe } from '../../pipes/rarity-stars-pipe';
 import { DaysPassedPipe } from '../../pipes/days-passed-pipe';
 import { Confirm } from '../../directives/confirm';
+import { SavedService } from '../../services/saved-service';
 
 @Component({
   imports: [
@@ -31,6 +32,8 @@ export class MtgDetail {
   protected mtg = computed(() => this.mtgService.getById(this.id()));
   private opened = Date.now();
   private dateTime = new Date().toLocaleString();
+
+  savedService = inject(SavedService);
 
   ngOnInit() {
     //Need optional chaining operator here. Throws an error without it because getById could return undefined

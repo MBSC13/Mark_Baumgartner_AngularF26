@@ -1,5 +1,8 @@
 <div>
   <h2>MtG Card Info</h2>
+  <button (click)="toggleSort()">
+    Sort: {{ sortOrder() === 'asc' ? 'Ascending' : 'Descending' }}
+  </button>
   @if (isLoading()) {
     <p>Loading cards...</p>
   } @else if (error()) {
@@ -7,7 +10,8 @@
     <pre>{{ error()?.message }}</pre>
   } @else {
     <!-- [card]="card" satisfies child's card = input.required<Mtg>() -->
-    @for (card of mtgList(); track card.id) {
+    <!-- Replaced old list with computed sorted() signal -->
+    @for (card of sorted(); track card.id) {
       <app-mtg-list-item
         [card] = "card"
         (opened) = "onCardOpened($event)"

@@ -1,0 +1,8 @@
+<br>
+<h2>Saved Cards:</h2>
+@for (card of savedCards(); track card.id) {
+  <a [routerLink]="['/mtg', card.id]">{{ card.name }}</a>
+  <br>
+} @empty {
+  <p>Nothing saved yet! Save cards from their details page</p>
+}

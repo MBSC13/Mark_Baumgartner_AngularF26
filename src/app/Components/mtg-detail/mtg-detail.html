@@ -29,6 +29,8 @@
     </div>
 
     <div class="buttons">
+      <!--Save/Unsave toggle-->
+      <button (click)="savedService.toggle(c.id)">{{ savedService.isSaved(c.id) ? 'Unsave' : 'Save' }}</button>
       <!--Remove button with click event listener, that then triggers removeId event and emits output up the tree-->
       <button class="removeBtn" name="Remove" appConfirm="Delete this item?" (confirmed)="removeId.emit(c.id)">Remove</button>
       <!-- Edit link to navigate to edit form -->

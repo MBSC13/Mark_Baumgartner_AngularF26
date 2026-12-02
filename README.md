@@ -78,3 +78,8 @@ Lazy chunk files    | Names          |  Raw size | Estimated transfer size
 chunk-CLYMvU3m.js   | mtg-form       |  48.15 kB |                10.84 kB
 chunk-CrB0qbXg.js   | mtg-detail     |   4.09 kB |                 1.52 kB
 chunk-DqSXd7Uo.js   | page-not-found | 505 bytes |               505 bytes
+
+## localStorage
+
+Storing the ids of saved cards and user's preferred sort order.
+Personal/sensitive information should never be stored in localStorage, any script running on the page can read it.

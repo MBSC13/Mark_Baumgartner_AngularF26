@@ -22,6 +22,11 @@ export const routes: Routes = [
     loadComponent: () => import('./Components/mtg-form/mtg-form').then((m) => m.MtgForm),
     canActivate: [toggleGuard],
   },
+  {
+    path: 'saved',
+    loadComponent: () => import('./Components/saved/saved').then((m) => m.Saved),
+  },
   { path: '**',
-    loadComponent: () => import('./page-not-found/page-not-found').then((m) => m.PageNotFound) },
+    loadComponent: () => import('./page-not-found/page-not-found').then((m) => m.PageNotFound)
+  },
 ];

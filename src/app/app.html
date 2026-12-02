@@ -10,6 +10,7 @@
 <nav class="nav-bar">
   <a routerLink="/mtg" routerLinkActive="active">Card List</a>
   <a routerLink="/add" routerLinkActive="active">Add a Card</a>
+  <a routerLink="/saved" routerLinkActive="active">Saved Cards</a>
   <button (click)="authGuard.toggle()">
     {{ authGuard.guardEnabled() ? 'Lock Editing' : 'Unlock Editing' }}
   </button>
