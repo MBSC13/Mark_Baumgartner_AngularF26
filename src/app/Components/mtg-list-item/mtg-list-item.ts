@@ -4,9 +4,10 @@ import { NgOptimizedImage } from '@angular/common';
 import { MtgService } from '../../services/mtg-service';
 import { RouterLink } from '@angular/router';
 import { Highlight } from '../../directives/highlight';
+import { Confirm } from '../../directives/confirm';
 
 @Component({
-  imports: [NgOptimizedImage, RouterLink, Highlight],
+  imports: [NgOptimizedImage, RouterLink, Highlight, Confirm],
   selector: 'app-mtg-list-item',
   styleUrl: './mtg-list-item.scss',
   templateUrl: './mtg-list-item.html',

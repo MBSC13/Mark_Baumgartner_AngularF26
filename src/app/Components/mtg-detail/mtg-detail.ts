@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { DatePipe, LowerCasePipe, NgOptimizedImage, TitleCasePipe } from '@angular/common';
 import { RarityStarsPipe } from '../../pipes/rarity-stars-pipe';
 import { DaysPassedPipe } from '../../pipes/days-passed-pipe';
+import { Confirm } from '../../directives/confirm';
 
 @Component({
   imports: [
@@ -14,6 +15,7 @@ import { DaysPassedPipe } from '../../pipes/days-passed-pipe';
     LowerCasePipe,
     RarityStarsPipe,
     DaysPassedPipe,
+    Confirm,
   ],
   selector: 'app-mtg-detail',
   styleUrl: './mtg-detail.scss',
@@ -36,6 +38,12 @@ export class MtgDetail {
   }
 
   ngOnDestroy() {
-    console.log('[lifecycle] closed: ' + this.mtg()?.name + ' after ' + Math.floor((Date.now() - this.opened) / 1000) + " seconds");
+    console.log(
+      '[lifecycle] closed: ' +
+        this.mtg()?.name +
+        ' after ' +
+        Math.floor((Date.now() - this.opened) / 1000) +
+        ' seconds',
+    );
   }
 }
