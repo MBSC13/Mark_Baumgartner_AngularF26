@@ -1,6 +1,15 @@
 $primary-color: #033716;
 $secondary-color: white;
 
+//appHighlight directive stopped working after switching to hostDirective,
+//so now this styles the component's element (outer tag) itself to have padding,
+//showing the hover effect as a border rather than whole card highlight
+:host {
+  display: block;
+  padding: 0.25rem;
+  border-radius: 12px;
+}
+
 .mtgcard-card {
   background-color: $primary-color;
   color: $secondary-color;
@@ -8,7 +17,7 @@ $secondary-color: white;
   border-radius: 8px;
   box-shadow: 0 1px 4px #303A34;
   padding: 1rem 1.25rem;
-  margin-bottom: 1rem;
+  margin: 0.25rem;
   text-align: left;
   text-shadow: #303A34 1px 1px;
 }

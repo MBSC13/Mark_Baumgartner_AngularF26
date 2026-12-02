@@ -3,7 +3,7 @@ import { effect, Service, signal } from '@angular/core';
 @Service()
 export class SavedService {
   //localStorage key
-  private key = 'mtg.saved';
+  private readonly key = 'mtg.saved';
   private _ids = signal<string[]>(this.load());
   readonly ids = this._ids.asReadonly();
 

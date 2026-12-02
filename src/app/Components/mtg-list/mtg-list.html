@@ -15,8 +15,8 @@
       <app-mtg-list-item
         [card] = "card"
         (opened) = "onCardOpened($event)"
-        (removeId) = "onRemove($event)" /> <!-- Listens for removeId output -->
-
+        (removeId) = "onRemove($event)"
+        highlightColor="#776B8E"/>
     } @empty {
       <br>
       <p>There's nothing here!</p>

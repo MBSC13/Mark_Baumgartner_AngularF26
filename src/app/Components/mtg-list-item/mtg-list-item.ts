@@ -7,8 +7,11 @@ import { Highlight } from '../../directives/highlight';
 import { Confirm } from '../../directives/confirm';
 
 @Component({
-  imports: [NgOptimizedImage, RouterLink, Highlight, Confirm],
+  imports: [NgOptimizedImage, RouterLink, Confirm],
   selector: 'app-mtg-list-item',
+  hostDirectives: [
+    {directive: Highlight, inputs: ['appHighlight: highlightColor']},
+  ],
   styleUrl: './mtg-list-item.scss',
   templateUrl: './mtg-list-item.html',
 })
