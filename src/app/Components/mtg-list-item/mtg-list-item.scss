@@ -1,5 +1,5 @@
-$primary-color: #033716;
-$secondary-color: white;
+$primary-color: var(--mat-sys-primary-container);
+$secondary-color: var(--mat-sys-on-secondary-container);
 
 //appHighlight directive stopped working after switching to hostDirective,
 //so now this styles the component's element (outer tag) itself to have padding,
@@ -31,7 +31,7 @@ $secondary-color: white;
 }
 
 .Green {
-  background-color: $primary-color;
+  background-color: forestgreen;
 }
 
 .Black {
@@ -39,7 +39,7 @@ $secondary-color: white;
 }
 
 .White {
-  background-color: $secondary-color;
+  background-color: wheat;
 }
 
 .Colorless {

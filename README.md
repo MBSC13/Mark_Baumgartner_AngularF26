@@ -83,3 +83,8 @@ chunk-DqSXd7Uo.js   | page-not-found | 505 bytes |               505 bytes
 
 Storing the ids of saved cards and user's preferred sort order.
 Personal/sensitive information should never be stored in localStorage, any script running on the page can read it.
+
+## Angular Material
+
+HEX color: #e4c090
+Why: It's just a neutral color
