@@ -33,3 +33,6 @@ export interface ScryfallList {
   total_cards?: number;
   data: ScryfallCard[];
 }
+
+export type CardType =
+  'creature' | 'artifact' | 'enchantment' | 'instant' | 'sorcery' | 'land' | 'battle' | 'planeswalker';

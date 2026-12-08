@@ -1,12 +1,27 @@
 import { afterNextRender, Component, computed, effect, ElementRef, inject, input, viewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MtgService } from '../../services/mtg-service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { manaCostValidator } from '../../validators/mana-cost.validator';
 import { colorValidator } from '../../validators/color.validator';
+import { MatInput } from '@angular/material/input';
+import { CardType } from '../../shared/models/mtg';
+import { MatOption, MatSelect } from '@angular/material/select';
+import { TitleCasePipe } from '@angular/common';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInput,
+    MatSelect,
+    MatOption,
+    TitleCasePipe,
+    MatButton,
+    RouterLink,
+  ],
   selector: 'app-mtg-form',
   styleUrl: './mtg-form.scss',
   templateUrl: './mtg-form.html',
@@ -19,19 +34,31 @@ export class MtgForm {
 
   id = input<string>();
 
+  protected types: CardType[] = [
+    'creature',
+    'artifact',
+    'enchantment',
+    'instant',
+    'sorcery',
+    'planeswalker',
+    'battle',
+    'land',
+  ];
+
   protected isEditMode = computed(() => this.id() !== undefined);
 
-  protected mtgForm = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.minLength(2)]],
-    color: ['', Validators.required],
-    manaCost: ['' as string | number, [Validators.required, manaCostValidator]],
-    cardType: ['', Validators.required],
-    creatureType: [''],
-    releaseDate: [''],
-    keywords: [''],
-    rarity: [''],
-  },
-    { validators: colorValidator } //This is where you attach the Validator for the whole FormGroup
+  protected mtgForm = this.fb.nonNullable.group(
+    {
+      name: ['', [Validators.required, Validators.minLength(2)]],
+      color: ['', Validators.required],
+      manaCost: ['' as string | number, [Validators.required, manaCostValidator]],
+      cardType: ['', Validators.required],
+      creatureType: ['', Validators.required],
+      releaseDate: [''],
+      keywords: [''],
+      rarity: [''],
+    },
+    { validators: colorValidator }, //This is where you attach the Validator for the whole FormGroup
   );
 
   constructor() {
@@ -39,7 +66,7 @@ export class MtgForm {
     //while afterNextRender runs after it does
     afterNextRender(() => {
       this.focusField().nativeElement.focus();
-    })
+    });
 
     effect(() => {
       const id = this.id();
@@ -48,13 +75,7 @@ export class MtgForm {
       }
       const mtg = this.service.getMtg(id);
       if (mtg) {
-        this.mtgForm.patchValue( mtg );
-        //   name: mtg.name,
-        //   color: mtg.color,
-        //   manaCost: mtg.manaCost,
-        //   cardType: mtg.cardType,
-        //   creatureType: mtg.creatureType
-        // }); Unnecessary
+        this.mtgForm.patchValue(mtg);
       }
     });
   }
@@ -70,8 +91,7 @@ export class MtgForm {
     } else {
       this.service.addCard({ id, ...value });
     }
-    this.mtgForm.reset({ cardType: ''});
+    this.mtgForm.reset({ cardType: '' });
     this.router.navigate(['/mtg', id]);
   }
-
 }
