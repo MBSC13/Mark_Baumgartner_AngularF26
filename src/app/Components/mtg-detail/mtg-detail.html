@@ -1,45 +1,104 @@
-@if (mtg(); as c){
-  <div class="mtgcard-card" [class]="c.color">
-    <h3>{{ c.name }}</h3>
-    <p>Color: {{ c.color }}
-      <br>
-      Mana Cost: {{ c.manaCost }}
-      <br>
-      Keywords: {{ c.keywords | lowercase }}
-      <br>
-      Rarity: {{ c.rarity | rarityStars }}
-    <p>Card Type: {{ c.cardType | titlecase }}
-    @if (c.creatureType) {
-      <p>Creature Type: {{ c.creatureType }}</p>
-    }
-    <br>
-    Release Date: {{ c.releaseDate | date: 'shortDate' }}
-    <br>
-    Days Since Release: {{ c.releaseDate | daysPassed }} </p>
-    <div class="colorBadge">
+@if (mtg(); as c) {
+  <mat-card appearance="outlined" class="mtgcard-card" [class]="c.color">
+
+    <mat-card-header>
+      <mat-card-title>{{ c.name }}</mat-card-title>
+      <mat-card-subtitle>Color: {{ c.color }} | Mana Cost: {{ c.manaCost }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
       @switch (c.color) {
-        @case ('Red') { <img ngSrc="/images/red.png" height="64" width="64" alt=""> }
-        @case ('Blue') { <img ngSrc="/images/blue.png" height="64" width="64" alt=""> }
-        @case ('Green') { <img ngSrc="/images/green.png" height="64" width="64" alt=""> }
-        @case ('Black') { <img ngSrc="/images/black.png" height="64" width="64" alt=""> }
-        @case ('White') { <img ngSrc="/images/white.png" height="64" width="64" alt=""> }
-        @case ('Colorless') { <img ngSrc="/images/colorless.svg" height="64" width="64" alt=""> }
-        @default { <span class="badge">Other</span> }
+        @case ('Red') {
+          <img ngSrc="/images/red.png" height="64" width="64" alt="">
+        }
+        @case ('Blue') {
+          <img ngSrc="/images/blue.png" height="64" width="64" alt="">
+        }
+        @case ('Green') {
+          <img ngSrc="/images/green.png" height="64" width="64" alt="">
+        }
+        @case ('Black') {
+          <img ngSrc="/images/black.png" height="64" width="64" alt="">
+        }
+        @case ('White') {
+          <img ngSrc="/images/white.png" height="64" width="64" alt="">
+        }
+        @case ('Colorless') {
+          <img ngSrc="/images/colorless.svg" height="64" width="64" alt="">
+        }
+        @default {
+          <span class="badge">Other</span>
+        }
       }
-    </div>
 
-    <div class="buttons">
-      <!--Save/Unsave toggle-->
-      <button (click)="savedService.toggle(c.id)">{{ savedService.isSaved(c.id) ? 'Unsave' : 'Save' }}</button>
-      <!--Remove button with click event listener, that then triggers removeId event and emits output up the tree-->
-      <button class="removeBtn" name="Remove" appConfirm="Delete this item?" (confirmed)="removeId.emit(c.id)">Remove</button>
-      <!-- Edit link to navigate to edit form -->
-      <a [routerLink]="['/edit', c.id]">Edit</a>
-    </div>
-  </div>
+      <p>Card Type: {{ c.cardType | titlecase }}
+        @if (c.creatureType) {
+          <br>
+          Creature Type: {{ c.creatureType | titlecase }}
+        }
+        <br>
+        Keywords: {{ c.keywords | lowercase }}
+        <br>
+        Rarity: {{ c.rarity | rarityStars }}
+        <br>
+        Release Date: {{ c.releaseDate | date: 'shortDate' }}
+        <br>
+        Days Since Release: {{ c.releaseDate | daysPassed }} </p>
 
-  <a routerLink="/mtg">Back to Card List</a>
+      <mat-card-actions>
+        <!--Save/Unsave toggle-->
+        <button matButton="filled" (click)="savedService.toggle(c.id)">{{ savedService.isSaved(c.id) ? 'Unsave' : 'Save' }}</button>
+
+        <!-- Edit link to navigate to edit form -->
+        <a matButton="filled" [routerLink]="['/edit', c.id]">Edit</a>
+
+        <!--Remove button with click event listener, that then triggers removeId event and emits output up the tree-->
+        <button matButton="filled" class="removeBtn" name="Remove" appConfirm="Delete this item?"
+                (confirmed)="removeId.emit(c.id)">Remove
+        </button>
+      </mat-card-actions>
+    </mat-card-content>
+  </mat-card>
+
 } @else {
   <p>No card with id {{ id() }}.</p>
-  <a routerLink="/mtg">Back to Card List</a>
+  <a matButton="outlined" routerLink="/mtg">Back to Card List</a>
 }
+
+
+<!--@if (mtg(); as c) {-->
+<!--  <div class="mtgcard-card" [class]="c.color">-->
+<!--    <h3>{{ c.name }}</h3>-->
+<!--    <p>Color: {{ c.color }}-->
+<!--      <br>-->
+<!--      Mana Cost: {{ c.manaCost }}-->
+<!--      <br>-->
+<!--      Keywords: {{ c.keywords | lowercase }}-->
+<!--      <br>-->
+<!--      Rarity: {{ c.rarity | rarityStars }}-->
+<!--    <p>Card Type: {{ c.cardType | titlecase }}-->
+<!--      @if (c.creatureType) {-->
+<!--        <p>Creature Type: {{ c.creatureType }}</p>-->
+<!--      }-->
+<!--      <br>-->
+<!--      Release Date: {{ c.releaseDate | date: 'shortDate' }}-->
+<!--      <br>-->
+<!--      Days Since Release: {{ c.releaseDate | daysPassed }} </p>-->
+
+
+<!--    <div class="buttons">-->
+<!--      &lt;!&ndash;Save/Unsave toggle&ndash;&gt;-->
+<!--      <button (click)="savedService.toggle(c.id)">{{ savedService.isSaved(c.id) ? 'Unsave' : 'Save' }}</button>-->
+<!--      &lt;!&ndash;Remove button with click event listener, that then triggers removeId event and emits output up the tree&ndash;&gt;-->
+<!--      <button class="removeBtn" name="Remove" appConfirm="Delete this item?" (confirmed)="removeId.emit(c.id)">Remove-->
+<!--      </button>-->
+<!--      &lt;!&ndash; Edit link to navigate to edit form &ndash;&gt;-->
+<!--      <a [routerLink]="['/edit', c.id]">Edit</a>-->
+<!--    </div>-->
+<!--  </div>-->
+
+<!--  <a routerLink="/mtg">Back to Card List</a>-->
+<!--} @else {-->
+<!--  <p>No card with id {{ id() }}.</p>-->
+<!--  <a routerLink="/mtg">Back to Card List</a>-->
+<!--}-->

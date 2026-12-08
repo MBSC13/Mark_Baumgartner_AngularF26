@@ -88,3 +88,11 @@ Personal/sensitive information should never be stored in localStorage, any scrip
 
 HEX color: #e4c090
 Why: It's just a neutral color
+
+Component Used      | Used In
+                    |
+MatButton           | Everywhere
+MatCard             | MtgListItem, MtgDetail
+Paginator           | MtgList
+Dialog              | MtgListItem, MtgDetail
+SnackBar            | 

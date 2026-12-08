@@ -5,13 +5,13 @@ import { MtgService } from '../../services/mtg-service';
 import { RouterLink } from '@angular/router';
 import { Highlight } from '../../directives/highlight';
 import { Confirm } from '../../directives/confirm';
+import { MatCardModule } from '@angular/material/card';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-  imports: [NgOptimizedImage, RouterLink, Confirm],
+  imports: [NgOptimizedImage, RouterLink, Confirm, MatCardModule, MatButton],
   selector: 'app-mtg-list-item',
-  hostDirectives: [
-    {directive: Highlight, inputs: ['appHighlight: highlightColor']},
-  ],
+  hostDirectives: [{ directive: Highlight, inputs: ['appHighlight: highlightColor'] }],
   styleUrl: './mtg-list-item.scss',
   templateUrl: './mtg-list-item.html',
 })

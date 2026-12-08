@@ -6,6 +6,8 @@ import { RarityStarsPipe } from '../../pipes/rarity-stars-pipe';
 import { DaysPassedPipe } from '../../pipes/days-passed-pipe';
 import { Confirm } from '../../directives/confirm';
 import { SavedService } from '../../services/saved-service';
+import { MatButton } from '@angular/material/button';
+import { MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle } from '@angular/material/card';
 
 @Component({
   imports: [
@@ -17,6 +19,13 @@ import { SavedService } from '../../services/saved-service';
     RarityStarsPipe,
     DaysPassedPipe,
     Confirm,
+    MatButton,
+    MatCard,
+    MatCardActions,
+    MatCardContent,
+    MatCardHeader,
+    MatCardSubtitle,
+    MatCardTitle,
   ],
   selector: 'app-mtg-detail',
   styleUrl: './mtg-detail.scss',
