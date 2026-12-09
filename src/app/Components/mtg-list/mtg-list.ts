@@ -4,6 +4,7 @@ import { MtgListItem } from '../mtg-list-item/mtg-list-item';
 import { MtgService } from '../../services/mtg-service';
 import { MTG_CONFIG } from '../../shared/mtg-config';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [MtgListItem, MatPaginatorModule],
@@ -17,6 +18,7 @@ export class MtgList {
   protected secondaryCount = this.mtgService.secondaryCount;
   private config = inject(MTG_CONFIG);
   readonly apiBaseUrl = this.config.apiBaseUrl;
+  private snackBar = inject(MatSnackBar);
 
   //Pagination
   protected pageIndex = this.mtgService.pageIndex;
@@ -45,5 +47,6 @@ export class MtgList {
   //Takes in the output from removeId.emit and passes id up to service to run
   onRemove(id: string) {
     this.mtgService.removeCard(id);
+    this.snackBar.open('Card Deleted', 'OK', { duration: 3000 });
   }
 }

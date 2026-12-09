@@ -8,6 +8,7 @@ import { Confirm } from '../../directives/confirm';
 import { SavedService } from '../../services/saved-service';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle } from '@angular/material/card';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
@@ -34,6 +35,7 @@ import { MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardSubtitle
 export class MtgDetail {
   protected mtgService = inject(MtgService);
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
 
   id = input.required<string>();
 
@@ -45,7 +47,14 @@ export class MtgDetail {
 
   onRemove(id: string) {
     this.mtgService.removeCard(id);
+    this.snackBar.open('Card Deleted', 'OK', { duration: 3000 });
     this.router.navigate(['/mtg']);
+  }
+
+  toggleSave(id: string) {
+    this.savedService.toggle(id);
+    const message = this.savedService.isSaved(id) ? 'Card Saved' : 'Card Unsaved';
+    this.snackBar.open(message, 'OK', { duration: 3000 })
   }
 
   ngOnInit() {

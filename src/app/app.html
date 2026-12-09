@@ -1,23 +1,66 @@
+<mat-sidenav-container class="app-shell">
+  <mat-sidenav #sidenav mode="over">
+    <mat-nav-list (click)="sidenav.close()">
+      @for (link of links; track link.path) {
+        <a mat-list-item [routerLink]="link.path">
+          {{ link.label }}
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar>
+      @if(isHandset()) {
+        <button matIconButton aria-label="Open navigation" (click)="sidenav.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      } @else {
+        @for (link of links; track link.path) {
+          <a matButton [routerLink]="link.path" routerLinkActive="active">{{ link.label }}</a>
+        }
+      }
+      <span class="spacer"></span>
+      @if (loading.isLoading()) {
+        <span class="loading">Loading...</span>
+      }
+      <button matButton="outlined" (click)="authGuard.toggle()">
+        {{ authGuard.guardEnabled() ? 'Lock Editing' : 'Unlock Editing' }}
+      </button>
+    </mat-toolbar>
+
+    @if (errors.message(); as message) {
+      <div class="error-banner">
+        <span>{{ message }}</span>
+        <button class="dismiss-btn" (click)="errors.clear()">Dismiss</button>
+      </div>
+    }
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+
+
 <!-- Displays error banner if in error state -->
 <!-- uses aliasing to store error message in a local variable -->
-@if (errors.message(); as message) {
-  <div class="error-banner">
-    <span>{{ message }}</span>
-    <button class="dismiss-btn" (click)="errors.clear()">Dismiss</button>
-  </div>
-}
+<!--@if (errors.message(); as message) {-->
+<!--  <div class="error-banner">-->
+<!--    <span>{{ message }}</span>-->
+<!--    <button class="dismiss-btn" (click)="errors.clear()">Dismiss</button>-->
+<!--  </div>-->
+<!--}-->
 
-<nav class="nav-bar">
-  <a routerLink="/mtg" routerLinkActive="active">Card List</a>
-  <a routerLink="/add" routerLinkActive="active">Add a Card</a>
-  <a routerLink="/saved" routerLinkActive="active">Saved Cards</a>
-  <button (click)="authGuard.toggle()">
-    {{ authGuard.guardEnabled() ? 'Lock Editing' : 'Unlock Editing' }}
-  </button>
-  @if (loading.isLoading()) {
-    <span class="loading">Loading...</span>
-  }
-</nav>
+<!--<nav class="nav-bar">-->
+<!--  <a routerLink="/mtg" routerLinkActive="active">Card List</a>-->
+<!--  <a routerLink="/add" routerLinkActive="active">Add a Card</a>-->
+<!--  <a routerLink="/saved" routerLinkActive="active">Saved Cards</a>-->
+<!--  <button (click)="authGuard.toggle()">-->
+<!--    {{ authGuard.guardEnabled() ? 'Lock Editing' : 'Unlock Editing' }}-->
+<!--  </button>-->
+<!--  @if (loading.isLoading()) {-->
+<!--    <span class="loading">Loading...</span>-->
+<!--  }-->
+<!--</nav>-->
 
 
-<router-outlet />
+<!--<router-outlet />-->

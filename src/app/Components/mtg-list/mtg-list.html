@@ -23,11 +23,11 @@
     }
   }
   <mat-paginator
+    (page)="onPage($event)"
     [length]="totalCards()"
     [pageIndex]="pageIndex()"
     [pageSize]="pageSize()"
     [pageSizeOptions]="pageSizeOptions"
-    (page)="onPage($event)"
     aria-label="Select Page"
   >
   </mat-paginator>

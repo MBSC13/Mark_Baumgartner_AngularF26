@@ -47,7 +47,7 @@
 
       <mat-card-actions>
         <!--Save/Unsave toggle-->
-        <button matButton="filled" (click)="savedService.toggle(c.id)">{{ savedService.isSaved(c.id) ? 'Unsave' : 'Save' }}</button>
+        <button matButton="filled" (click)="toggleSave(c.id)">{{ savedService.isSaved(c.id) ? 'Unsave' : 'Save' }}</button>
 
         <!-- Edit link to navigate to edit form -->
         <a matButton="filled" [routerLink]="['/edit', c.id]">Edit</a>

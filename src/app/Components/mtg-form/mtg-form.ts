@@ -10,6 +10,7 @@ import { CardType } from '../../shared/models/mtg';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { TitleCasePipe } from '@angular/common';
 import { MatButton } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
@@ -31,6 +32,7 @@ export class MtgForm {
   private service = inject(MtgService);
   private router = inject(Router);
   protected focusField = viewChild.required<ElementRef<HTMLInputElement>>('firstField');
+  private snackBar = inject(MatSnackBar);
 
   id = input<string>();
 
@@ -91,6 +93,7 @@ export class MtgForm {
     } else {
       this.service.addCard({ id, ...value });
     }
+    this.snackBar.open(this.isEditMode() ? 'Card Updated' : 'Car Added', 'OK', { duration: 3000 });
     this.mtgForm.reset({ cardType: '' });
     this.router.navigate(['/mtg', id]);
   }
