@@ -1,31 +1,90 @@
 import { computed, effect, inject, Service, signal } from '@angular/core';
-import { Mtg, ScryfallCard, ScryfallList } from '../shared/models/mtg';
+import { CardPage, Mtg, ScryfallCard, ScryfallList } from '../shared/models/mtg';
 import { MTG_CONFIG } from '../shared/mtg-config';
 import { httpResource } from '@angular/common/http';
+
+//API endpoint /search has a fixed return size of 175
+const API_PAGE_SIZE = 175;
 
 @Service()
 export class MtgService {
   private config = inject(MTG_CONFIG);
+  pageIndex = signal(0);
+  pageSize = signal(10);
+  sortOrder = signal<'asc' | 'desc'>(this.loadSort());
 
-  private cardsResource = httpResource<Mtg[]>(
+  //Find the Scryfall page that holds the current UI page
+  private apiPage = computed(
+    () => Math.floor((this.pageIndex() * this.pageSize()) / API_PAGE_SIZE) +1
+  );
+
+  private cardsResource = httpResource<CardPage>(
     () => ({
       url: `${this.config.apiBaseUrl}/cards/search`,
       //?q=set:lrw&order=name
-      params: { q: 'set:lrw', order: 'name' },
+      params: { q: 'set:lrw', order: 'name', dir: this.sortOrder(), page: this.apiPage() },
     }),
     {
       //Default value before response gets parsed and mapped
-      defaultValue: [],
-      parse: (raw) => (raw as ScryfallList).data.slice(0, 20).map(toMtg),
+      defaultValue: { cards: [] },
+      parse: (raw) => {
+        const list = raw as ScryfallList;
+        return { cards: list.data.map(toMtg), total: list.total_cards ?? 0 };
+      },
     }
   );
   //API friendly writable signal to replace the old one
-  private mtgCards = this.cardsResource.value;
+  // private mtgCards = this.cardsResource.value;
+
+  //The whole block of 175 cards now (or empty array if errors)
+  private loadedCards = computed(() =>
+  this.cardsResource.error() ? [] : this.cardsResource.value().cards
+  );
 
   //Read-only version for components to consume
-  mtgList = computed(() => (this.cardsResource.error() ? [] : this.mtgCards()));
+  //As of Assignment 10, mtgList is just the current page's cards
+  mtgList = computed(() => {
+    const start = (this.pageIndex() * this.pageSize()) % API_PAGE_SIZE;
+    return this.loadedCards().slice(start, start + this.pageSize());
+  });
+
+  //Computed signal to track total length
+  totalCards = computed(() =>
+  this.cardsResource.error() ? 0 : (this.cardsResource.value().total ?? 0)
+  );
+
   isLoading = this.cardsResource.isLoading;
   error = this.cardsResource.error;
+
+  //Moving sorting into MtgService to sort the whole list, rather than just the current page
+  constructor() {
+    effect(() => {
+      const order = this.sortOrder();
+      try {
+        localStorage.setItem('mtg.sort', order)
+      } catch {
+        //Full or blocked storage
+      }
+    });
+  }
+
+  setPage(index: number, size: number): void {
+    this.pageIndex.set(index);
+    this.pageSize.set(size);
+  }
+
+  toggleSort(): void {
+    this.sortOrder.update((o) => o=== 'asc' ? 'desc' : 'asc');
+    this.pageIndex.set(0); //Returns to first page when toggling sort
+  }
+
+  private loadSort(): 'asc' | 'desc' {
+    try {
+      return localStorage.getItem('mtg.sort') === 'desc' ? 'desc' : 'asc';
+    } catch {
+      return 'asc';
+    }
+  }
 
   //hasSecondary uses computed() to filter for cards with a secondary type
   hasSecondary = computed(() => this.mtgList().filter((c) => c.creatureType));
@@ -45,18 +104,25 @@ export class MtgService {
 
   //addCard method to add a new item to the list using update()
   //Spread operator makes it possible to always add onto the end of the array
+  //Modified in assignment 10 to fit new API call (same with remove, update and getById)
   addCard(c: Mtg): void {
-    this.mtgCards.update((list) => [...list, c]);
+    this.cardsResource.value.update((v) => ({...v, cards: [...v.cards, c]}));
   }
 
   //removeCard filters the current array by building a new one with every card whose id does not equal the one passed in.
   //The new array replaces the old one
-  removeCard(id: string){
-    this.mtgCards.update((list) => list.filter(c => c.id !== id));
+  removeCard(id: string): void{
+    this.cardsResource.value.update(
+      (v) =>
+        ({ ...v, cards: v.cards.filter(
+          (c) => c.id !== id)}));
   }
 
   updateMtg(updated: Mtg): void {
-    this.mtgCards.update((list) => list.map((c) => (c.id === updated.id ? updated : c)));
+    this.cardsResource.value.update((v) => ({
+      ...v, cards: v.cards.map((c) =>
+        (c.id === updated.id ? updated : c))
+    }));
   }
 
   //Used by the form when editing
@@ -72,7 +138,7 @@ export class MtgService {
 
   //Returns matching mtg object, searches by id
   getById(id: string) : Mtg | undefined {
-    return this.mtgList().find((c) => c.id === id);
+    return this.loadedCards().find((c) => c.id === id);
   }
 }
 //Assign color letters returned from the API as keys paired with the full words
@@ -84,7 +150,7 @@ const COLOR_NAMES: Record<string, string> = {
 //Returns Mtg object
 function toMtg(card: ScryfallCard): Mtg {
   //Splits type_line field in two to match Mtg model properties
-  const [cardType, creatureType] = card.type_line.split(' - ');
+  const [cardType, creatureType] = card.type_line.split(' — ');
   const colors = card.colors ?? [];
   const keywords = card.keywords.toString();
 

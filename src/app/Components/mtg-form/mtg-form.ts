@@ -53,7 +53,7 @@ export class MtgForm {
       color: ['', Validators.required],
       manaCost: ['' as string | number, [Validators.required, manaCostValidator]],
       cardType: ['', Validators.required],
-      creatureType: ['', Validators.required],
+      creatureType: [''],
       releaseDate: [''],
       keywords: [''],
       rarity: [''],

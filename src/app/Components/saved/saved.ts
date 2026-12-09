@@ -17,7 +17,7 @@ export class Saved {
   savedCards = computed(() => {
     return this.savedService
       .ids()
-      .map((id) => this.mtgService.mtgList().find((c) => c.id === id))
+      .map((id) => this.mtgService.getById(id))
       .filter((c) => c !== undefined);
   });
 }

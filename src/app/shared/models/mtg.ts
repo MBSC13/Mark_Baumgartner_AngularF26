@@ -34,5 +34,10 @@ export interface ScryfallList {
   data: ScryfallCard[];
 }
 
+export interface CardPage {
+  cards: Mtg[];
+  total?: number;
+}
+
 export type CardType =
   'creature' | 'artifact' | 'enchantment' | 'instant' | 'sorcery' | 'land' | 'battle' | 'planeswalker';

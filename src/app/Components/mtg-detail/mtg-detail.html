@@ -54,7 +54,7 @@
 
         <!--Remove button with click event listener, that then triggers removeId event and emits output up the tree-->
         <button matButton="filled" class="removeBtn" name="Remove" appConfirm="Delete this item?"
-                (confirmed)="removeId.emit(c.id)">Remove
+                (confirmed)="onRemove(c.id)">Remove
         </button>
       </mat-card-actions>
     </mat-card-content>

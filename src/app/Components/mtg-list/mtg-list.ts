@@ -1,11 +1,12 @@
-import { Component, computed, effect, inject, output, signal } from '@angular/core';
+import { Component,inject } from '@angular/core';
 import { Mtg } from '../../shared/models/mtg';
 import { MtgListItem } from '../mtg-list-item/mtg-list-item';
 import { MtgService } from '../../services/mtg-service';
 import { MTG_CONFIG } from '../../shared/mtg-config';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 
 @Component({
-  imports: [MtgListItem],
+  imports: [MtgListItem, MatPaginatorModule],
   selector: 'app-mtg-list',
   styleUrl: './mtg-list.scss',
   templateUrl: './mtg-list.html',
@@ -17,44 +18,24 @@ export class MtgList {
   private config = inject(MTG_CONFIG);
   readonly apiBaseUrl = this.config.apiBaseUrl;
 
+  //Pagination
+  protected pageIndex = this.mtgService.pageIndex;
+  protected pageSize = this.mtgService.pageSize;
+  protected totalCards = this.mtgService.totalCards;
+  protected sortOrder = this.mtgService.sortOrder;
+  protected readonly pageSizeOptions = [5, 10, 25];
+
   //Point template towards read-only mtgList
   mtgList = this.mtgService.mtgList;
   isLoading = this.mtgService.isLoading;
   error = this.mtgService.error;
 
-  //Sorting preference stuff
-  private sortKey = 'mtg.sort';
-  sortOrder = signal<'asc' | 'desc'>(this.loadSort());
-  sorted = computed(() => {
-    const cards = [...this.mtgList()];
-    cards.sort((a, b) => a.name.localeCompare(b.name));
-    if (this.sortOrder() === 'desc') {
-      cards.reverse();
-    }
-    return cards;
-  });
-
-  constructor() {
-    effect(() => {
-      const order = this.sortOrder();
-      try {
-        localStorage.setItem(this.sortKey, order);
-      } catch {
-        //Full or blocked storage
-      }
-    });
+  onPage(event: PageEvent) {
+    this.mtgService.setPage(event.pageIndex, event.pageSize);
   }
 
   toggleSort() {
-    this.sortOrder.update(o => (o === 'asc' ? 'desc' : 'asc'));
-  }
-
-  private loadSort(): 'asc' | 'desc' {
-    try {
-      return localStorage.getItem(this.sortKey) === 'desc' ? 'desc' : 'asc';
-    } catch {
-      return 'asc';
-    }
+    this.mtgService.toggleSort();
   }
 
   onCardOpened(card: Mtg) {

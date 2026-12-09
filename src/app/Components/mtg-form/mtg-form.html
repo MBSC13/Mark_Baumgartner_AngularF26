@@ -32,21 +32,20 @@
     <mat-label>Card Type</mat-label>
     <mat-select formControlName="cardType">
       @for (t of types; track t) {
-        <mat-option value="t">{{ t | titlecase }}</mat-option>
+        <mat-option [value]="t">{{ t | titlecase }}</mat-option>
       }
     </mat-select>
     @if(mtgForm.controls.cardType.invalid) {
       <mat-error>Card type required. Select from dropdown.</mat-error>
     }
-    @if (mtgForm.get('cardType')?.value === 'creature') {
-      <br>
+  </mat-form-field>
+    @if (mtgForm.controls.cardType.value === 'creature') {
+      <br><br>
+      <mat-form-field appearance="outline">
         <mat-label>Creature Type</mat-label>
         <input matInput formControlName="creatureType" />
-        @if (mtgForm.controls.creatureType.hasError('required')) {
-          <mat-error>Creature type required</mat-error>
-        }
+      </mat-form-field>
     }
-  </mat-form-field>
 <br><br>
   @if (mtgForm.hasError('colorMismatch')) {
     <mat-error>Mana cost colors don't match the card's colors</mat-error>

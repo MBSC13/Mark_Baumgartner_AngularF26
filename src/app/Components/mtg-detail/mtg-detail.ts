@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { MtgService } from '../../services/mtg-service';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { DatePipe, LowerCasePipe, NgOptimizedImage, TitleCasePipe } from '@angular/common';
 import { RarityStarsPipe } from '../../pipes/rarity-stars-pipe';
 import { DaysPassedPipe } from '../../pipes/days-passed-pipe';
@@ -33,8 +33,7 @@ import { MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardSubtitle
 })
 export class MtgDetail {
   protected mtgService = inject(MtgService);
-  //declares output event that carries a number, to hold id to pass along to removeCard
-  removeId = output<string>();
+  private router = inject(Router);
 
   id = input.required<string>();
 
@@ -43,6 +42,11 @@ export class MtgDetail {
   private dateTime = new Date().toLocaleString();
 
   savedService = inject(SavedService);
+
+  onRemove(id: string) {
+    this.mtgService.removeCard(id);
+    this.router.navigate(['/mtg']);
+  }
 
   ngOnInit() {
     //Need optional chaining operator here. Throws an error without it because getById could return undefined

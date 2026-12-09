@@ -11,7 +11,7 @@
   } @else {
     <!-- [card]="card" satisfies child's card = input.required<Mtg>() -->
     <!-- Replaced old list with computed sorted() signal -->
-    @for (card of sorted(); track card.id) {
+    @for (card of mtgList(); track card.id) {
       <app-mtg-list-item
         [card] = "card"
         (opened) = "onCardOpened($event)"
@@ -22,6 +22,15 @@
       <p>There's nothing here!</p>
     }
   }
+  <mat-paginator
+    [length]="totalCards()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="pageSizeOptions"
+    (page)="onPage($event)"
+    aria-label="Select Page"
+  >
+  </mat-paginator>
 </div>
 <div>
   <p>Cards with a second type: {{ secondaryCount() }}</p>
